@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University Registration System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <header id="page-header">
+      <h1>University Registration System</h1>
+      <p>Student Academic Information Portal</p>
+    </header>
+
+    <section id="student-section">
+      <form id="studentForm">
+        <label for="studentSelect">Select Student</label>
+        <select id="studentSelect" name="student">
+          <option value="s001">Alice — s001</option>
+          <option value="s002">Bob — s002</option>
+          <option value="s003">Charlie — s003</option>
+          <option value="s004">Diana — s004</option>
+        </select>
+        <button type="submit" id="showInfoBtn">Show Student Information</button>
+      </form>
+      <div id="studentInfo" aria-live="polite"></div>
+    </section>
+
+    <section id="eligibility-section">
+      <h2>Course Eligibility</h2>
+      <form id="eligibilityForm">
+        <label for="courseSelect">Select Course</label>
+        <select id="courseSelect" name="course">
+          <option value="CS101">CS101</option>
+          <option value="CS102">CS102</option>
+          <option value="CS201">CS201</option>
+          <option value="CS202">CS202</option>
+          <option value="CS301">CS301</option>
+          <option value="CS302" selected>CS302</option>
+          <option value="CS303">CS303</option>
+          <option value="MATH101">MATH101</option>
+          <option value="MATH201">MATH201</option>
+          <option value="WEB101">WEB101</option>
+        </select>
+        <button type="submit" id="checkBtn">Check Eligibility</button>
+      </form>
+      <p id="eligibilityResult" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      <p>Conner Zimmerman — Programming Languages and Paradigms – Final Project</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+UNIVERSITY QUERY LANGUAGE (UQL) - BNF GRAMMAR
+
+; ===== Syntax (terminals in quotes; STUDENT_ID, COURSE_ID, NUMBER are tokens) =====
+<program>       ::= <statement>
+                  | <statement> <program>
+
+<statement>     ::= <show-command> ";"
+                  | <check-command> ";"
+
+<show-command>  ::= "SHOW" "COURSES"
+                  | "SHOW" "COURSES" <condition>
+                  | "SHOW" "STUDENTS"
+                  | "SHOW" "GRADES" <student-id>
+                  | "SHOW" "GPA" <student-id>
+                  | "SHOW" "ELIGIBLE" <student-id>
+                  | "SHOW" "PREREQUISITES" <course-id>
+
+<check-command> ::= "CHECK" <student-id> <course-id>
+
+<condition>     ::= "WHERE" "CREDITS" <operator> <number>
+
+<operator>      ::= "=" | ">" | "<" | ">=" | "<="
+
+<student-id>    ::= STUDENT_ID
+<course-id>     ::= COURSE_ID
+<number>        ::= NUMBER
+
+; ===== Lexical structure (regular expressions) =====
+KEYWORD     ^(SHOW|CHECK|COURSES|STUDENTS|GRADES|GPA|ELIGIBLE|PREREQUISITES|WHERE|CREDITS)$
+STUDENT_ID  ^s[0-9]{3}$
+COURSE_ID   ^[A-Z]{2,4}[0-9]{3}$
+NUMBER      ^[0-9]+$
+OPERATOR    ^(>=|<=|=|>|<)$
+SEMICOLON   ^;$
+; whitespace between tokens is skipped; keywords are uppercase and case-sensitive.
+; A COURSE_ID always ends in three digits and a KEYWORD never contains digits,
+; so no lexeme matches two token types.
+
+; ===== Why the grammar is unambiguous =====
+; - The first keyword (SHOW / CHECK) selects exactly one command form.
+; - After "SHOW COURSES", the next token is either WHERE (condition) or ";" - never both.
+; - <program> is right-recursive; every statement ends with ";", so statement
+;   boundaries are fixed and each token string has one leftmost derivation.
+
+; ===== Leftmost derivation: CHECK s001 CS302; =====
+<program>
+  => <statement>
+  => <check-command> ";"
+  => "CHECK" <student-id> <course-id> ";"
+  => CHECK STUDENT_ID <course-id> ";"        (STUDENT_ID = s001)
+  => CHECK s001 COURSE_ID ";"                (COURSE_ID  = CS302)
+  => CHECK s001 CS302 ;
+
+; ===== Tokenization =====
+CHECK -> KEYWORD     s001 -> STUDENT_ID     CS302 -> COURSE_ID     ; -> SEMICOLON
+
+; ===== Parse tree: SHOW COURSES WHERE CREDITS >= 3; =====
+<program>
+  <statement>
+    <show-command>
+      SHOW
+      COURSES
+      <condition>
+        WHERE
+        CREDITS
+        <operator>
+          >=
+        <number>
+          3
+    ;
