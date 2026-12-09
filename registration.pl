@@ -1,10 +1,10 @@
-% ===== Facts: students =====
+% Facts: students 
 student(s001, alice).
 student(s002, bob).
 student(s003, charlie).
 student(s004, diana).
 
-% ===== Facts: courses =====
+% Facts: courses 
 course(cs101,   introduction_to_programming, 3).
 course(cs102,   data_structures,             3).
 course(cs201,   computer_organization,       3).
@@ -16,7 +16,7 @@ course(math101, college_mathematics,         3).
 course(math201, linear_algebra,              3).
 course(web101,  web_development,             3).
 
-% ===== Facts: prerequisites =====
+% Facts: prerequisites 
 prerequisite(cs102,   cs101).
 prerequisite(cs201,   cs101).
 prerequisite(cs202,   cs102).
@@ -28,7 +28,7 @@ prerequisite(cs303,   cs302).
 prerequisite(cs303,   math201).
 prerequisite(math201, math101).
 
-% ===== Facts: grades =====
+% Facts: grades 
 grade(s001, cs101,   95).
 grade(s001, cs102,   85).
 grade(s001, math101, 90).
@@ -44,11 +44,11 @@ grade(s003, math201, 90).
 grade(s004, cs101,   50).
 grade(s004, math101, 70).
 
-% ===== Rules: grades =====
+% Rules: grades
 passed(Student, Course) :- grade(Student, Course, G), G >= 60.
 failed(Student, Course) :- grade(Student, Course, G), G < 60.
 
-% ===== Rules: prerequisites and eligibility =====
+% Rules: prerequisites and eligibility
 has_prerequisite(Course) :- prerequisite(Course, _), !.
 
 missing_prerequisite(Student, Course, Prereq) :-
@@ -67,7 +67,7 @@ classmate(S1, S2) :-
     grade(S2, Course, _),
     S1 \== S2.
 
-% ===== Rules: recursion =====
+% Rules: recursion 
 required_before(Course, Prereq) :- prerequisite(Course, Prereq).
 required_before(Course, Prereq) :-
     prerequisite(Course, Mid),
